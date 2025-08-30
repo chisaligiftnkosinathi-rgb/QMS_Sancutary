@@ -1,35 +1,37 @@
-"use client"
+"use client";
 
-import { useState } from "react"
+import { useState } from "react";
 
 export default function AltarOfIncense() {
-  const [incense, setIncense] = useState<string[]>([])
+  const [clouds, setClouds] = useState<string[]>([]);
 
   const offerIncense = () => {
-    setIncense([...incense, "🌸"])
-    alert("Your prayers rise before the Lord like incense ✨ (Rev 8:4)")
-  }
+    setClouds([...clouds, "🌸"]);
+    alert("🕊️ Your prayers rise before the Lord like incense ✨ — Revelation 8:4");
+  };
 
   return (
-    <div className="p-4 border rounded-2xl shadow-md bg-pink-50 mb-4">
-      <h3 className="font-semibold mb-2">🌸 Altar of Incense</h3>
+    <div className="p-6 border-2 border-pink-200 rounded-2xl shadow-lg bg-pink-50 mb-6">
+      <h3 className="text-xl font-cinzel text-pink-700 mb-3 text-center">
+        🌸 Altar of Incense
+      </h3>
 
-      <div className="flex flex-wrap gap-2 text-lg min-h-[40px]">
-        {incense.map((cloud, i) => (
+      <div className="flex flex-wrap gap-2 justify-center text-2xl min-h-[48px]">
+        {clouds.map((cloud, i) => (
           <span key={i} className="animate-pulse">{cloud}</span>
         ))}
       </div>
 
       <button
         onClick={offerIncense}
-        className="mt-3 px-3 py-1 bg-pink-500 text-white rounded-lg shadow"
+        className="mt-4 px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-lg shadow transition"
       >
         Offer Incense
       </button>
 
-      <p className="mt-2 text-gray-600 text-sm">
-        “Let my prayer be set before You as incense...” (Psalm 141:2)
+      <p className="mt-4 text-center text-gray-700 text-sm italic">
+        “Let my prayer be set before You as incense...” — Psalm 141:2
       </p>
     </div>
-  )
+  );
 }

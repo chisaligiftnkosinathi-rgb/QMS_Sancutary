@@ -1,9 +1,8 @@
-// src/app/dashboard/page.tsx
-"use client"
+"use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import HaloIndicator from "@/components/HaloIndicator"
-import ReConsecrateButton from "@/components/ReConsecrateButton"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import HaloIndicator from "@/components/HaloIndicator";
+import ReConsecrateButton from "@/components/ReConsecrateButton";
 
 export default function DashboardPage() {
   return (
@@ -14,7 +13,7 @@ export default function DashboardPage() {
         <p className="text-muted-foreground">
           A QMS consecrated to the Lord Jesus Christ
         </p>
-        <HaloIndicator />
+        <HaloIndicator day={1} />
       </div>
 
       {/* QMS Section */}
@@ -27,7 +26,7 @@ export default function DashboardPage() {
             “Let all things be done decently and in order.” (1 Cor 14:40)
           </p>
           <p>SOPs, audits, logs, compliance, reports.</p>
-          <ReConsecrateButton />
+          <ReConsecrateButton section="QMS — The Outer Court" />
         </CardContent>
       </Card>
 
@@ -41,7 +40,7 @@ export default function DashboardPage() {
             “Put on the Lord Jesus Christ.” (Rom 13:14)
           </p>
           <p>Covering, consecration, responsibility before God.</p>
-          <ReConsecrateButton />
+          <ReConsecrateButton section="Mantle — The Holy Place" />
         </CardContent>
       </Card>
 
@@ -55,7 +54,7 @@ export default function DashboardPage() {
             “Our God is a consuming fire.” (Heb 12:29)
           </p>
           <p>Vision, testimonies, the Lord’s work through labs.</p>
-          <ReConsecrateButton />
+          <ReConsecrateButton section="Fire — The Holy of Holies" />
         </CardContent>
       </Card>
 
@@ -69,7 +68,7 @@ export default function DashboardPage() {
             “Thy word is a lamp unto my feet.” (Ps 119:105)
           </p>
           <p>Scriptures, blueprints, daily prayer guides.</p>
-          <ReConsecrateButton />
+          <ReConsecrateButton section="Resources — The Treasury" />
         </CardContent>
       </Card>
 
@@ -78,5 +77,5 @@ export default function DashboardPage() {
         ✨ Soli Deo Gloria — To God alone be the glory ✨
       </div>
     </div>
-  )
+  );
 }
