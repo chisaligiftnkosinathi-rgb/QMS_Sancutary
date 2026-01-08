@@ -2,6 +2,7 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { getAnalytics, isSupported } from "firebase/analytics";
+import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -14,11 +15,9 @@ const firebaseConfig = {
 };
 
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-
-// ✅ Firestore instance
 const db = getFirestore(app);
 
-// ✅ Analytics only in browser
+// analytics only in browser
 let analytics: ReturnType<typeof getAnalytics> | null = null;
 if (typeof window !== "undefined") {
   isSupported().then((yes) => {
@@ -26,4 +25,7 @@ if (typeof window !== "undefined") {
   });
 }
 
-export { app, db, analytics };
+// auth only in browser (avoid server-side errors)
+const auth = typeof window !== "undefined" ? getAuth(app) : null;
+
+export { app, db, analytics, auth };

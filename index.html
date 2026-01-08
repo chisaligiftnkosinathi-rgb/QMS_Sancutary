@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QMS Sanctuary — Spirit-led Blueprint</title>
+  <link href="./globals.css" rel="stylesheet">
+  <style>
+    .card.active {
+      box-shadow: 0 0 15px 5px var(--color-gold);
+      transform: scale(1.03);
+      transition: all 0.3s ease;
+    }
+    @media (max-width: 640px) { .card { padding: 1rem; } }
+    @media (min-width: 641px) and (max-width: 1024px) { .card { padding: 1.5rem; } }
+    @media (min-width: 1025px) { .card { padding: 2rem; } }
+  </style>
+</head>
+<body class="bg-[var(--color-background)] text-[var(--color-foreground)]">
+
+  <div class="container mt-4">
+    <h1 class="text-3xl mb-4">✨ QMS Sanctuary — Spirit-led Blueprint ✨</h1>
+
+    <button id="darkToggle" class="mb-4 px-4 py-2 rounded-[var(--radius)] bg-[var(--color-primary)] text-[var(--color-background)] hover:bg-[var(--color-gold)]">
+      Toggle Darkness
+    </button>
+
+    <div class="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+
+      <!-- Outer Court -->
+      <div class="card" data-message="Outer Court: Order and discipline established (1 Cor 14:40)" data-audio="sounds/outer-court.mp3">
+        <h2 class="text-lg md:text-xl font-bold mb-2 text-[var(--color-primary)]">Outer Court</h2>
+        <p class="mb-4">Click to receive the Heavenly decree for the Outer Court.</p>
+        <button>Re-Consecrate</button>
+      </div>
+
+      <!-- Mantle / Holy Place -->
+      <div class="card" data-message="Mantle: Mantle of Christ worn (Rom 13:14)" data-audio="sounds/mantle.mp3">
+        <h2 class="text-lg md:text-xl font-bold mb-2 text-[var(--color-primary)]">Mantle / Holy Place</h2>
+        <p class="mb-4">Click to receive the Holy Place blessing.</p>
+        <button>Re-Consecrate</button>
+      </div>
+
+      <!-- Table of Showbread -->
+      <div class="card" data-message="Table of Showbread: Bread of Presence renewed (Exodus 25:30)" data-audio="sounds/table-showbread.mp3">
+        <h2 class="text-lg md:text-xl font-bold mb-2 text-[var(--color-primary)]">Table of Showbread</h2>
+        <p class="mb-4">Click to renew the bread.</p>
+        <button>Renew Bread</button>
+      </div>
+
+      <!-- Altar of Incense -->
+      <div class="card" data-message="Altar of Incense: Prayer rises as sweet aroma (Ps 141:2)" data-audio="sounds/altar-incense.mp3">
+        <h2 class="text-lg md:text-xl font-bold mb-2 text-[var(--color-primary)]">Altar of Incense</h2>
+        <p class="mb-4">Click to offer incense.</p>
+        <button>Offer Incense</button>
+      </div>
+
+      <!-- Holy of Holies / Fire -->
+      <div class="card" data-message="Holy of Holies: Our God is a consuming fire (Heb 12:29)" data-audio="sounds/holy-of-holies.mp3">
+        <h2 class="text-lg md:text-xl font-bold mb-2 text-[var(--color-primary)]">Holy of Holies</h2>
+        <p class="mb-4">Click to feel the consuming fire of the Spirit.</p>
+        <button>Re-Consecrate</button>
+      </div>
+
+      <!-- Ark of the Covenant -->
+      <div class="card" data-message="Ark of the Covenant: Where God communes above mercy seat (Exodus 25:22)" data-audio="sounds/ark-of-covenant.mp3">
+        <h2 class="text-lg md:text-xl font-bold mb-2 text-[var(--color-primary)]">Ark of the Covenant</h2>
+        <p class="mb-4">Click to commune with the Spirit.</p>
+        <button>Re-Consecrate</button>
+      </div>
+
+      <!-- Treasury / Resources -->
+      <div class="card" data-message="Treasury: Word of God as lamp, divine tools for vessels (Ps 119:105)" data-audio="sounds/treasury.mp3">
+        <h2 class="text-lg md:text-xl font-bold mb-2 text-[var(--color-primary)]">Treasury / Resources</h2>
+        <p class="mb-4">Click to renew your heavenly resources.</p>
+        <button>Re-Consecrate</button>
+      </div>
+
+      <!-- Hidden Manna -->
+      <div class="card" data-message="Hidden Manna: Heavenly provision stored in secret (Exodus 16:32)" data-audio="sounds/hidden-manna.mp3">
+        <h2 class="text-lg md:text-xl font-bold mb-2 text-[var(--color-primary)]">Hidden Manna</h2>
+        <p class="mb-4">Click to reveal and renew hidden manna.</p>
+        <button>Reveal & Consecrate</button>
+      </div>
+
+      <!-- Aaron’s Rod -->
+      <div class="card" data-message="Aaron’s Rod: Authority and resurrection power (Num 17:8)" data-audio="sounds/aarons-rod.mp3">
+        <h2 class="text-lg md:text-xl font-bold mb-2 text-[var(--color-primary)]">Aaron’s Rod</h2>
+        <p class="mb-4">Click to witness authority and resurrection power.</p>
+        <button>Consecrate Rod</button>
+      </div>
+
+    </div>
+
+    <!-- Spirit-led Message Display -->
+    <div id="cardMessage" class="mt-6 p-4 rounded-[var(--radius)] border text-[var(--color-primary)] hidden"></div>
+
+    <!-- Sanctuary Ledger -->
+    <div id="sanctuaryLedgerDiv" class="mt-6 p-4 rounded-[var(--radius)] border">
+      <h3 class="text-xl font-bold mb-2 text-[var(--color-primary)]">Sanctuary Ledger</h3>
+      <ul id="sanctuaryLedgerList" class="list-disc pl-6"></ul>
+    </div>
+
+  </div>
+
+  <script>
+    const toggle = document.getElementById('darkToggle');
+    const body = document.body;
+    const cards = document.querySelectorAll('.card');
+    const messageDiv = document.getElementById('cardMessage');
+    const ledgerList = document.getElementById('sanctuaryLedgerList');
+
+    let sanctuaryLedger = JSON.parse(localStorage.getItem('sanctuaryLedger')) || [];
+
+    function renderLedger() {
+      ledgerList.innerHTML = '';
+      sanctuaryLedger.forEach(entry => {
+        const li = document.createElement('li');
+        li.textContent = `${entry.station} — consecrated at ${entry.time}`;
+        ledgerList.appendChild(li);
+      });
+    }
+    renderLedger();
+
+    const activeStation = localStorage.getItem('activeStation');
+    if(activeStation){
+      const card = document.querySelector(`[data-message="${activeStation}"]`);
+      if(card) card.classList.add('active');
+    }
+
+    toggle.addEventListener('click', () => body.classList.toggle('dark'));
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const message = card.dataset.message;
+        const audioSrc = card.dataset.audio;
+        const timestamp = new Date().toLocaleString();
+
+        // Play audio if present
+        if(audioSrc){
+          const audio = new Audio(audioSrc);
+          audio.play();
+        }
+
+        // Log in Sanctuary Ledger
+        sanctuaryLedger.push({ station: message, time: timestamp });
+        localStorage.setItem('sanctuaryLedger', JSON.stringify(sanctuaryLedger));
+        renderLedger();
+
+        messageDiv.textContent = message + " — consecrated at " + timestamp;
+        messageDiv.classList.remove('hidden');
+        messageDiv.scrollIntoView({ behavior: 'smooth' });
+
+        cards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        localStorage.setItem('activeStation', message);
+      });
+    });
+  </script>
+
+</body>
+</html>

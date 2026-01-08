@@ -1,0 +1,46 @@
+{
+  "date": "2025-10-26",
+  "steward": "Gift N. Chisali",
+  "assignment": "ThroneRise — Day 1",
+  "odometer": {
+    "start": 114623,
+    "end": 114698,
+    "totalDistanceKm": 75
+  },
+  "trips": [
+    {
+      "tripNumber": 1,
+      "distanceKm": 8.3,
+      "durationMin": 23,
+      "fareZAR": 86,
+      "boltCommissionZAR": 23.63,
+      "netEarningsZAR": 62.37
+    },
+    {
+      "tripNumber": 2,
+      "distanceKm": 20.1,
+      "durationMin": 27,
+      "fareZAR": 93,
+      "boltCommissionZAR": 25.69,
+      "netEarningsZAR": 67.31
+    },
+    {
+      "tripNumber": 3,
+      "distanceKm": 20.9,
+      "durationMin": 32,
+      "fareZAR": 194,
+      "boltCommissionZAR": 53.85,
+      "netEarningsZAR": 140.15
+    }
+  ],
+  "totals": {
+    "grossEarningsZAR": 373,
+    "totalCommissionZAR": 103.17,
+    "netEarningsZAR": 269.83
+  },
+  "declarations": [
+    "This day’s journeys are dedicated to the Lord’s service.",
+    "Every kilometre, fare, and passenger is under divine protection.",
+    "ThroneRise operates by Spirit-led stewardship."
+  ]
+}

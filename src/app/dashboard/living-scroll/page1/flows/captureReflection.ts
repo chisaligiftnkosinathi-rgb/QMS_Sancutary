@@ -1,0 +1,1 @@
+// Spirit-flow capture function 

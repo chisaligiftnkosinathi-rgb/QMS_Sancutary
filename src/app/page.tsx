@@ -1,75 +1,59 @@
-"use client"
+"use client";
 
-import Lampstand from "@/components/Lampstand"
-import ShowbreadTable from "@/components/ShowbreadTable"
-import AltarOfIncense from "@/components/AltarOfIncense"
-import ArkOfCovenant from "@/components/ArkOfCovenant"
-import ReConsecrateButton from "@/components/ReConsecrateButton"
-import Menorah from "@/components/Menorah"
+import Link from "next/link";
+import HaloIndicator from "@/components/HaloIndicator";
 
-export default function Page() {
+export default function RootPage() {
   return (
-    <div className="flex">
-      {/* Lampstand — First Light */}
-      <Lampstand />
+    <div className="flex flex-col items-center justify-center min-h-screen p-6 space-y-10 bg-gray-50">
+      
+      {/* Welcome & Identity */}
+      <div className="text-center space-y-2">
+        <h1 className="text-4xl font-bold text-blue-900">🏛 Melos Prime Sanctuary</h1>
+        <p className="text-lg italic text-gray-700">
+          Welcome, steward — consecrated to the Lord Jesus Christ
+        </p>
+        <HaloIndicator day={1} />
+      </div>
 
-      <div className="flex-1 p-6">
-        <h1 className="text-2xl font-bold mb-6 text-center">
-          ✨ Melos Prime Sanctuary ✨
-        </h1>
+      {/* Breath of the Spirit / Prayer */}
+      <div className="max-w-xl p-6 bg-white rounded-2xl shadow-lg text-center space-y-3">
+        <p className="italic text-gray-600">
+          “All our work flows from worship. Let every heart align with the Father’s will.”
+        </p>
+        <p className="font-semibold text-blue-900">
+          Sanctify your steps, steward. Begin in reverence.
+        </p>
+      </div>
 
-        {/* Outer Court */}
-        <section className="mb-6">
-          <h2 className="text-xl font-semibold">QMS — The Outer Court</h2>
-          <p className="text-gray-600">
-            “Let all things be done decently and in order.” (1 Cor 14:40)
-          </p>
-          <ReConsecrateButton section="OuterCourt" />
-        </section>
+      {/* Navigation Gates */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
+        <Link
+          href="/dashboard"
+          className="p-6 bg-gold text-white text-center rounded-2xl shadow-lg hover:bg-blue-900 hover:text-gold transition"
+        >
+          📜 Sanctuary (QMS Home)
+        </Link>
 
-        {/* Holy Place */}
-        <section className="mb-6">
-          <h2 className="text-xl font-semibold">Mantle — The Holy Place</h2>
-          <p className="text-gray-600">
-            “Put on the Lord Jesus Christ.” (Rom 13:14)
-          </p>
-          <ReConsecrateButton section="Mantle" />
+        <Link
+          href="/governance"
+          className="p-6 bg-blue-600 text-white text-center rounded-2xl shadow-lg hover:bg-blue-900 transition"
+        >
+          🏛 Governance
+        </Link>
 
-          <div className="grid grid-cols-2 gap-6">
-            {/* Menorah — Sevenfold Light */}
-            <Menorah />
+        <Link
+          href="/qms_sanctuary"
+          className="p-6 bg-emerald-600 text-white text-center rounded-2xl shadow-lg hover:bg-emerald-900 transition"
+        >
+          🕊️ Dashboard / Main Sanctuary
+        </Link>
+      </div>
 
-            {/* Showbread Table */}
-            <ShowbreadTable />
-          </div>
-
-          {/* Altar of Incense stays central */}
-          <div className="mt-6">
-            <AltarOfIncense />
-          </div>
-        </section>
-
-        {/* Holy of Holies */}
-        <section className="mb-6">
-          <h2 className="text-xl font-semibold">Fire — The Holy of Holies</h2>
-          <p className="text-gray-600">
-            “Our God is a consuming fire.” (Heb 12:29)
-          </p>
-          <ReConsecrateButton section="Fire" />
-
-          {/* Ark goes here */}
-          <ArkOfCovenant />
-        </section>
-
-        {/* Treasury */}
-        <section>
-          <h2 className="text-xl font-semibold">Resources — The Treasury</h2>
-          <p className="text-gray-600">
-            “Thy word is a lamp unto my feet.” (Ps 119:105)
-          </p>
-          <ReConsecrateButton section="Resources" />
-        </section>
+      {/* Footer / Soli Deo Gloria */}
+      <div className="text-center text-sm italic text-gray-500 mt-8">
+        ✨ Soli Deo Gloria — To God alone be the glory ✨
       </div>
     </div>
-  )
+  );
 }

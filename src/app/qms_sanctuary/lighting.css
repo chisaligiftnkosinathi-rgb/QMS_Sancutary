@@ -1,0 +1,19 @@
+/* lighting.css - Spirit-led illumination for QMS Sanctuary */
+body {
+    background-color: #fdf6e3; /* heavenly light */
+    color: #073642; /* text of clarity */
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.altar-card {
+    box-shadow: 0 0 10px #ffeb3b; /* golden glow for sanctified cards */
+    border-radius: 0.5rem;
+    padding: 1rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.steward-profile {
+    border: 2px solid #4caf50; /* green for life & stewardship */
+    padding: 1rem;
+    border-radius: 0.25rem;
+}

@@ -1,0 +1,12 @@
+/* ⚡ Spirit-led lighting effects */
+/* This file allows the Sanctuary to shine without errors */
+
+body {
+  /* subtle ambient glow in light mode */
+  background-image: radial-gradient(circle at top left, rgba(255,215,0,0.05), transparent);
+}
+
+.dark body {
+  /* subtle ambient glow in dark mode */
+  background-image: radial-gradient(circle at top left, rgba(255,215,0,0.1), transparent);
+}

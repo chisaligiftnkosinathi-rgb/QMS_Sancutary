@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 
-export default function ReConsecrateButton({ section }: { section: string }) {
+export default function ReConsecrateButton({
+  section,
+  audioFile,
+}: {
+  section: string;
+  audioFile?: string;
+}) {
   const [loading, setLoading] = useState(false);
   const [sealed, setSealed] = useState(false);
 
@@ -17,6 +23,18 @@ export default function ReConsecrateButton({ section }: { section: string }) {
 
     // Shimmer of glory for 3 seconds
     setTimeout(() => setSealed(false), 3000);
+
+    // Play audio if provided
+    if (audioFile) {
+      const audio = new Audio(audioFile);
+      audio.play();
+    }
+
+    // Update Sanctuary Ledger
+    const ledger = JSON.parse(localStorage.getItem("sanctuaryLedger") || "[]");
+    const timestamp = new Date().toLocaleString();
+    ledger.push({ station: section, time: timestamp });
+    localStorage.setItem("sanctuaryLedger", JSON.stringify(ledger));
   }
 
   return (
@@ -29,9 +47,7 @@ export default function ReConsecrateButton({ section }: { section: string }) {
         ${sealed ? "animate-pulse ring-4 ring-yellow-400 ring-offset-2" : ""}
       `}
     >
-      {loading
-        ? "🕊️ Praying..."
-        : `🔄 Re-Consecrate ${section}`}
+      {loading ? "🕊️ Praying..." : `🔄 Re-Consecrate ${section}`}
     </button>
   );
 }

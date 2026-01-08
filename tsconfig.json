@@ -27,6 +27,6 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     ".next/types/**/*.ts"
-  ],
+, "src/app/qms_sanctuary/QMSlayout.tsx.bck", "src/app/dashboard/living-scroll/page1/addPage1.mts"  ],
   "exclude": ["node_modules"]
 }

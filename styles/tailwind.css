@@ -1,0 +1,7 @@
+/* --- Spirit-led Tailwind utilities --- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Sanctified Global Styles --- */
+@import './globals.css';

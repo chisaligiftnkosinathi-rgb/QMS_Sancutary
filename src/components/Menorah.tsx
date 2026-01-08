@@ -1,4 +1,6 @@
 // components/Menorah.tsx
+"use client";
+
 import React from "react";
 import { motion } from "framer-motion";
 
@@ -16,7 +18,11 @@ export default function Menorah() {
             repeatType: "reverse",
             duration: 2,
           }}
-          className="w-4 h-24 bg-gradient-to-t from-yellow-600 to-yellow-300 rounded-t-full shadow-lg"
+          className="w-4 sm:w-5 md:w-6 h-24 sm:h-28 md:h-32 bg-gradient-to-t from-yellow-400 to-yellow-200 rounded-t-full shadow-lg"
+          style={{
+            backgroundColor: "var(--color-gold)",
+          }}
+          whileHover={{ scale: 1.1, boxShadow: "0 0 20px var(--color-gold)" }}
         />
       ))}
     </div>
