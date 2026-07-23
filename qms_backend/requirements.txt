@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+sqlalchemy
+databases
+psycopg2-binary
+firebase-admin
+python-dotenv

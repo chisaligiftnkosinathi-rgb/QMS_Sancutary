@@ -2,10 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
 
-  // 🔥 Spirit-led activation for App Router
-  experimental: {
-    appDir: true, // This tells Next.js to use the App Router
-  },
+  // Removed deprecated experimental appDir
 
   // Spirit-led webpack fallback to block Node modules from polluting the client build
   webpack: (config, { isServer }) => {

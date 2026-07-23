@@ -1,0 +1,773 @@
+Folder PATH listing
+Volume serial number is A068-27F9
+C:.
+|   .env.local
+|   .gitignore
+|   all_pages.txt
+|   blueprint.txt
+|   build-log.txt
+|   cd
+|   components.json
+|   components_only.txt
+|   docker
+|   Dockerfile
+|   eslint.config.mjs
+|   full_tree.txt
+|   lib_only.txt
+|   middleware.ts
+|   next-env.d.ts
+|   next.config.ts
+|   package-lock.json
+|   package.json
+|   pages_only.txt
+|   postcss.config.mjs
+|   QMS_Sanctuary_structure.txt
+|   README.md
+|   RestorationLog.md
+|   SanctuaryManifest.md
+|   structure.txt
+|   tsconfig.json
+|   tsconfig.tsbuildinfo
+|   
++---.next
+|   |   app-build-manifest.json
+|   |   app-path-routes-manifest.json
+|   |   build-manifest.json
+|   |   BUILD_ID
+|   |   dynamic-css-manifest.json
+|   |   export-detail.json
+|   |   next-minimal-server.js.nft.json
+|   |   next-server.js.nft.json
+|   |   package.json
+|   |   react-loadable-manifest.json
+|   |   required-server-files.json
+|   |   routes-manifest.json
+|   |   trace
+|   |   
+|   +---cache
+|   |   |   .previewinfo
+|   |   |   .rscinfo
+|   |   |   .tsbuildinfo
+|   |   |   
+|   |   +---eslint
+|   |   |       .cache_p13iki
+|   |   |       
+|   |   +---swc
+|   |   |   \---plugins
+|   |   |       \---v7_windows_x86_64_17.0.0
+|   |   \---webpack
+|   |       +---client-production
+|   |       |       0.pack
+|   |       |       1.pack
+|   |       |       2.pack
+|   |       |       3.pack
+|   |       |       4.pack
+|   |       |       index.pack
+|   |       |       index.pack.old
+|   |       |       
+|   |       +---edge-server-production
+|   |       |       0.pack
+|   |       |       index.pack
+|   |       |       
+|   |       \---server-production
+|   |               0.pack
+|   |               index.pack
+|   |               
+|   +---diagnostics
+|   |       build-diagnostics.json
+|   |       framework.json
+|   |       
+|   +---export
+|   |   |   404.html
+|   |   |   500.html
+|   |   |   induction.html
+|   |   |   testimonies.html
+|   |   |   
+|   |   \---_next
+|   |       \---KVGv3r71tAxi4P4z7m36w
+|   +---server
+|   |   |   app-paths-manifest.json
+|   |   |   dynamic-css-manifest.js
+|   |   |   edge-runtime-webpack.js
+|   |   |   edge-runtime-webpack.js.map
+|   |   |   functions-config-manifest.json
+|   |   |   interception-route-rewrite-manifest.js
+|   |   |   middleware-build-manifest.js
+|   |   |   middleware-manifest.json
+|   |   |   middleware-react-loadable-manifest.js
+|   |   |   middleware.js
+|   |   |   middleware.js.map
+|   |   |   next-font-manifest.js
+|   |   |   next-font-manifest.json
+|   |   |   pages-manifest.json
+|   |   |   server-reference-manifest.js
+|   |   |   server-reference-manifest.json
+|   |   |   webpack-api-runtime.js
+|   |   |   webpack-runtime.js
+|   |   |   
+|   |   +---app
+|   |   |   |   audit-tracker.html
+|   |   |   |   audit-tracker.meta
+|   |   |   |   audit-tracker.rsc
+|   |   |   |   client.html
+|   |   |   |   client.meta
+|   |   |   |   client.rsc
+|   |   |   |   consecration.html
+|   |   |   |   consecration.meta
+|   |   |   |   consecration.rsc
+|   |   |   |   dashboard.html
+|   |   |   |   dashboard.meta
+|   |   |   |   dashboard.rsc
+|   |   |   |   favicon.ico.body
+|   |   |   |   favicon.ico.meta
+|   |   |   |   page.js
+|   |   |   |   page.js.nft.json
+|   |   |   |   page_client-reference-manifest.js
+|   |   |   |   qms.html
+|   |   |   |   qms.meta
+|   |   |   |   qms.rsc
+|   |   |   |   _not-found.html
+|   |   |   |   _not-found.meta
+|   |   |   |   _not-found.rsc
+|   |   |   |   
+|   |   |   +---api
+|   |   |   |   +---altar
+|   |   |   |   |   \---samples
+|   |   |   |   |           route.js
+|   |   |   |   |           route.js.nft.json
+|   |   |   |   |           route_client-reference-manifest.js
+|   |   |   |   |           
+|   |   |   |   +---auth
+|   |   |   |   |   +---login
+|   |   |   |   |   |       route.js
+|   |   |   |   |   |       route.js.nft.json
+|   |   |   |   |   |       route_client-reference-manifest.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---logout
+|   |   |   |   |   |       route.js
+|   |   |   |   |   |       route.js.nft.json
+|   |   |   |   |   |       route_client-reference-manifest.js
+|   |   |   |   |   |       
+|   |   |   |   |   \---me
+|   |   |   |   |           route.js
+|   |   |   |   |           route.js.nft.json
+|   |   |   |   |           route_client-reference-manifest.js
+|   |   |   |   |           
+|   |   |   |   +---session
+|   |   |   |   |       route.js
+|   |   |   |   |       route.js.nft.json
+|   |   |   |   |       route_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   \---witnesses
+|   |   |   |       \---register
+|   |   |   |               route.js
+|   |   |   |               route.js.nft.json
+|   |   |   |               route_client-reference-manifest.js
+|   |   |   |               
+|   |   |   +---audit-tracker
+|   |   |   |       page.js
+|   |   |   |       page.js.nft.json
+|   |   |   |       page_client-reference-manifest.js
+|   |   |   |       
+|   |   |   +---client
+|   |   |   |       page.js
+|   |   |   |       page.js.nft.json
+|   |   |   |       page_client-reference-manifest.js
+|   |   |   |       
+|   |   |   +---consecration
+|   |   |   |       page.js
+|   |   |   |       page.js.nft.json
+|   |   |   |       page_client-reference-manifest.js
+|   |   |   |       
+|   |   |   +---dashboard
+|   |   |   |       page.js
+|   |   |   |       page.js.nft.json
+|   |   |   |       page_client-reference-manifest.js
+|   |   |   |       
+|   |   |   +---favicon.ico
+|   |   |   |       route.js
+|   |   |   |       route.js.nft.json
+|   |   |   |       
+|   |   |   +---fire
+|   |   |   |       page.js
+|   |   |   |       page.js.nft.json
+|   |   |   |       page_client-reference-manifest.js
+|   |   |   |       
+|   |   |   +---login
+|   |   |   |       page.js
+|   |   |   |       page.js.nft.json
+|   |   |   |       page_client-reference-manifest.js
+|   |   |   |       
+|   |   |   +---mantle
+|   |   |   |       page.js
+|   |   |   |       page.js.nft.json
+|   |   |   |       page_client-reference-manifest.js
+|   |   |   |       
+|   |   |   +---qms
+|   |   |   |   |   customer-feedback.html
+|   |   |   |   |   customer-feedback.meta
+|   |   |   |   |   customer-feedback.rsc
+|   |   |   |   |   document-control.html
+|   |   |   |   |   document-control.meta
+|   |   |   |   |   document-control.rsc
+|   |   |   |   |   equipment.html
+|   |   |   |   |   equipment.meta
+|   |   |   |   |   equipment.rsc
+|   |   |   |   |   iso-17025.html
+|   |   |   |   |   iso-17025.meta
+|   |   |   |   |   iso-17025.rsc
+|   |   |   |   |   iso-9001.html
+|   |   |   |   |   iso-9001.meta
+|   |   |   |   |   iso-9001.rsc
+|   |   |   |   |   management-review.html
+|   |   |   |   |   management-review.meta
+|   |   |   |   |   management-review.rsc
+|   |   |   |   |   nonconformities.html
+|   |   |   |   |   nonconformities.meta
+|   |   |   |   |   nonconformities.rsc
+|   |   |   |   |   page.js
+|   |   |   |   |   page.js.nft.json
+|   |   |   |   |   page_client-reference-manifest.js
+|   |   |   |   |   
+|   |   |   |   +---audit-tracker
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---capa
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---customer-feedback
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---document-control
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---equipment
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---iso-17025
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---iso-9001
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---management-review
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---nonconformities
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---personnel
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---proficiency-testing
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---quality-dashboard
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---resources
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---sample-logging
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   +---stock-control
+|   |   |   |   |       page.js
+|   |   |   |   |       page.js.nft.json
+|   |   |   |   |       page_client-reference-manifest.js
+|   |   |   |   |       
+|   |   |   |   \---training-log
+|   |   |   |           page.js
+|   |   |   |           page.js.nft.json
+|   |   |   |           page_client-reference-manifest.js
+|   |   |   |           
+|   |   |   +---resources
+|   |   |   |       page.js
+|   |   |   |       page.js.nft.json
+|   |   |   |       page_client-reference-manifest.js
+|   |   |   |       
+|   |   |   +---scroll-room
+|   |   |   |       page.js
+|   |   |   |       page.js.nft.json
+|   |   |   |       page_client-reference-manifest.js
+|   |   |   |       
+|   |   |   \---_not-found
+|   |   |           page.js
+|   |   |           page.js.nft.json
+|   |   |           page_client-reference-manifest.js
+|   |   |           
+|   |   +---chunks
+|   |   |       548.js
+|   |   |       55.js
+|   |   |       581.js
+|   |   |       907.js
+|   |   |       965.js
+|   |   |       985.js
+|   |   |       
+|   |   \---pages
+|   |       |   induction.js
+|   |       |   induction.js.nft.json
+|   |       |   testimonies.js
+|   |       |   testimonies.js.nft.json
+|   |       |   _app.js
+|   |       |   _app.js.nft.json
+|   |       |   _document.js
+|   |       |   _document.js.nft.json
+|   |       |   _error.js
+|   |       |   _error.js.nft.json
+|   |       |   
+|   |       \---api
+|   |               induct.js
+|   |               induct.js.nft.json
+|   |               
+|   +---static
+|   |   +---chunks
+|   |   |   |   213-0fc4b7da4d880c0a.js
+|   |   |   |   2900-5e44b5388d185f57.js
+|   |   |   |   4140.9fe1e51adb1459a5.js
+|   |   |   |   472.a3826d29d6854395.js
+|   |   |   |   4bd1b696-602635ee57868870.js
+|   |   |   |   5266-47ef03255123cd84.js
+|   |   |   |   5964-2a1ddd40921d073b.js
+|   |   |   |   6874-d27b54d0b28e3259.js
+|   |   |   |   9341.e21ab9b6d7c03978.js
+|   |   |   |   ff393d78-ce455a968e1a717a.js
+|   |   |   |   framework-2c9863a08d67ec10.js
+|   |   |   |   main-228409276c36f074.js
+|   |   |   |   main-app-9a78241dd2fbfd37.js
+|   |   |   |   polyfills-42372ed130431b0a.js
+|   |   |   |   webpack-963ab2d727e2dcff.js
+|   |   |   |   
+|   |   |   +---app
+|   |   |   |   |   layout-c721e05ca036afa3.js
+|   |   |   |   |   page-b9c2a34959fa1441.js
+|   |   |   |   |   
+|   |   |   |   +---api
+|   |   |   |   |   +---altar
+|   |   |   |   |   |   \---samples
+|   |   |   |   |   |           route-e1026ea95a0ada8f.js
+|   |   |   |   |   |           
+|   |   |   |   |   +---auth
+|   |   |   |   |   |   +---login
+|   |   |   |   |   |   |       route-e1026ea95a0ada8f.js
+|   |   |   |   |   |   |       
+|   |   |   |   |   |   +---logout
+|   |   |   |   |   |   |       route-e1026ea95a0ada8f.js
+|   |   |   |   |   |   |       
+|   |   |   |   |   |   \---me
+|   |   |   |   |   |           route-e1026ea95a0ada8f.js
+|   |   |   |   |   |           
+|   |   |   |   |   +---session
+|   |   |   |   |   |       route-e1026ea95a0ada8f.js
+|   |   |   |   |   |       
+|   |   |   |   |   \---witnesses
+|   |   |   |   |       \---register
+|   |   |   |   |               route-e1026ea95a0ada8f.js
+|   |   |   |   |               
+|   |   |   |   +---audit-tracker
+|   |   |   |   |       page-ba1cf813ffb4b1d0.js
+|   |   |   |   |       
+|   |   |   |   +---client
+|   |   |   |   |       page-817f813d90640bbd.js
+|   |   |   |   |       
+|   |   |   |   +---consecration
+|   |   |   |   |       page-5f8fa58fa6d1ad1b.js
+|   |   |   |   |       
+|   |   |   |   +---dashboard
+|   |   |   |   |       page-6a88d56209ba0d39.js
+|   |   |   |   |       
+|   |   |   |   +---fire
+|   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |       
+|   |   |   |   +---login
+|   |   |   |   |       page-c3622056fb468871.js
+|   |   |   |   |       
+|   |   |   |   +---mantle
+|   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |       
+|   |   |   |   +---qms
+|   |   |   |   |   |   page-2fc9bc86c9d7b45b.js
+|   |   |   |   |   |   
+|   |   |   |   |   +---audit-tracker
+|   |   |   |   |   |       page-6c20dd9241744ed3.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---capa
+|   |   |   |   |   |       page-db7df6ebc0a3c496.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---customer-feedback
+|   |   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---document-control
+|   |   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---equipment
+|   |   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---iso-17025
+|   |   |   |   |   |       page-be73cb51f36890a1.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---iso-9001
+|   |   |   |   |   |       page-605ca1a46b172343.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---management-review
+|   |   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---nonconformities
+|   |   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---personnel
+|   |   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---proficiency-testing
+|   |   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---quality-dashboard
+|   |   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---resources
+|   |   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---sample-logging
+|   |   |   |   |   |       page-1e580190ca6ca45c.js
+|   |   |   |   |   |       
+|   |   |   |   |   +---stock-control
+|   |   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |   |       
+|   |   |   |   |   \---training-log
+|   |   |   |   |           page-e1026ea95a0ada8f.js
+|   |   |   |   |           
+|   |   |   |   +---resources
+|   |   |   |   |       page-e1026ea95a0ada8f.js
+|   |   |   |   |       
+|   |   |   |   +---scroll-room
+|   |   |   |   |       page-af1421ae15b4d6b2.js
+|   |   |   |   |       
+|   |   |   |   \---_not-found
+|   |   |   |           page-f3de8ba914357f50.js
+|   |   |   |           
+|   |   |   \---pages
+|   |   |           induction-64bbae7c26964d67.js
+|   |   |           testimonies-ce79d9c37320559d.js
+|   |   |           _app-6ffeaeea9cdb76a2.js
+|   |   |           _error-5404fd3f53862bc1.js
+|   |   |           
+|   |   +---css
+|   |   |       75d570a9bb1d292e.css
+|   |   |       
+|   |   \---KVGv3r71tAxi4P4z7m36w
+|   |           _buildManifest.js
+|   |           _ssgManifest.js
+|   |           
+|   \---types
+|       |   cache-life.d.ts
+|       |   package.json
+|       |   
+|       \---app
+|           |   layout.ts
+|           |   page.ts
+|           |   
+|           +---api
+|           |   +---altar
+|           |   |   \---samples
+|           |   |           route.ts
+|           |   |           
+|           |   +---auth
+|           |   |   +---login
+|           |   |   |       route.ts
+|           |   |   |       
+|           |   |   +---logout
+|           |   |   |       route.ts
+|           |   |   |       
+|           |   |   \---me
+|           |   |           route.ts
+|           |   |           
+|           |   +---session
+|           |   |       route.ts
+|           |   |       
+|           |   \---witnesses
+|           |       \---register
+|           |               route.ts
+|           |               
+|           +---audit-tracker
+|           |       page.ts
+|           |       
+|           +---client
+|           |       page.ts
+|           |       
+|           +---consecration
+|           |       page.ts
+|           |       
+|           +---dashboard
+|           |       page.ts
+|           |       
+|           +---fire
+|           |       page.ts
+|           |       
+|           +---login
+|           |       page.ts
+|           |       
+|           +---mantle
+|           |       page.ts
+|           |       
+|           +---qms
+|           |   |   page.ts
+|           |   |   
+|           |   +---audit-tracker
+|           |   |       page.ts
+|           |   |       
+|           |   +---capa
+|           |   |       page.ts
+|           |   |       
+|           |   +---customer-feedback
+|           |   |       page.ts
+|           |   |       
+|           |   +---document-control
+|           |   |       page.ts
+|           |   |       
+|           |   +---equipment
+|           |   |       page.ts
+|           |   |       
+|           |   +---iso-17025
+|           |   |       page.ts
+|           |   |       
+|           |   +---iso-9001
+|           |   |       page.ts
+|           |   |       
+|           |   +---management-review
+|           |   |       page.ts
+|           |   |       
+|           |   +---nonconformities
+|           |   |       page.ts
+|           |   |       
+|           |   +---personnel
+|           |   |       page.ts
+|           |   |       
+|           |   +---proficiency-testing
+|           |   |       page.ts
+|           |   |       
+|           |   +---quality-dashboard
+|           |   |       page.ts
+|           |   |       
+|           |   +---resources
+|           |   |       page.ts
+|           |   |       
+|           |   +---sample-logging
+|           |   |       page.ts
+|           |   |       
+|           |   +---stock-control
+|           |   |       page.ts
+|           |   |       
+|           |   \---training-log
+|           |           page.ts
+|           |           
+|           +---resources
+|           |       page.ts
+|           |       
+|           \---scroll-room
+|                   page.ts
+|                   
++---pages
+|   |   induction.js
+|   |   testimonies.tsx
+|   |   
+|   \---api
+|           induct.ts
+|           
++---public
+|       file.svg
+|       globe.svg
+|       next.svg
+|       vercel.svg
+|       window.svg
+|       
++---scripts
+|       reconsecrate.js
+|       
+\---src
+    +---app
+    |   |   all_pages.txt
+    |   |   favicon.ico
+    |   |   globals.css
+    |   |   layout.tsx
+    |   |   page.tsx
+    |   |   
+    |   +---api
+    |   |   +---altar
+    |   |   |   \---samples
+    |   |   |           route.ts
+    |   |   |           
+    |   |   +---auth
+    |   |   |   +---login
+    |   |   |   |       route.ts
+    |   |   |   |       
+    |   |   |   +---logout
+    |   |   |   |       route.ts
+    |   |   |   |       
+    |   |   |   \---me
+    |   |   |           route.ts
+    |   |   |           
+    |   |   +---scrolls
+    |   |   |   \---logging
+    |   |   +---session
+    |   |   |       route.ts
+    |   |   |       
+    |   |   \---witnesses
+    |   |       \---register
+    |   |               route.ts
+    |   |               
+    |   +---audit-tracker
+    |   |       page.tsx
+    |   |       
+    |   +---client
+    |   |       page.tsx
+    |   |       
+    |   +---consecration
+    |   |       page.tsx
+    |   |       
+    |   +---dashboard
+    |   |       page.tsx
+    |   |       
+    |   +---fire
+    |   |       page.tsx
+    |   |       
+    |   +---login
+    |   |       page.tsx
+    |   |       
+    |   +---mantle
+    |   |       page.tsx
+    |   |       
+    |   +---middleware
+    |   |       consecrationCheck.ts
+    |   |       
+    |   +---qms
+    |   |   |   page.tsx
+    |   |   |   
+    |   |   +---audit-tracker
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---capa
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---customer-feedback
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---document-control
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---equipment
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---iso-17025
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---iso-9001
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---management-review
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---nonconformities
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---personnel
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---proficiency-testing
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---quality-dashboard
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---resources
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---sample-logging
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   +---stock-control
+    |   |   |       page.tsx
+    |   |   |       
+    |   |   \---training-log
+    |   |           page.tsx
+    |   |           
+    |   +---resources
+    |   |       page.tsx
+    |   |       
+    |   \---scroll-room
+    |           page.jsx
+    |           
+    +---components
+    |   |   AltarOfIncense.tsx
+    |   |   ArkOfCovenant.tsx
+    |   |   CeremonialLog.tsx
+    |   |   Checklist.tsx
+    |   |   ClientWrapper.tsx
+    |   |   CovenantItems.tsx
+    |   |   HaloIndicator.tsx
+    |   |   Lampstand.tsx
+    |   |   Menorah.tsx
+    |   |   MercySeat.tsx
+    |   |   NavBar.tsx
+    |   |   PrayerModal.tsx
+    |   |   ReConsecrateButton.tsx
+    |   |   ReConsecrateSection.tsx
+    |   |   ShekinahGlory.tsx
+    |   |   ShowbreadTable.tsx
+    |   |   TopNav.tsx
+    |   |   
+    |   \---ui
+    |           button.tsx
+    |           card.tsx
+    |           dialog.tsx
+    |           tabs.tsx
+    |           
+    +---context
+    |       altar-context.tsx
+    |       
+    +---data
+    |       iso17025.ts
+    |       iso9001.ts
+    |       users.ts
+    |       
+    +---lib
+    |       altar.ts
+    |       auth.ts
+    |       firebase.ts
+    |       scrollLog.ts
+    |       utils.ts
+    |       
+    +---modules
+    |   \---testimony
+    |           TestimonyDashboard.tsx
+    |           
+    \---types
+            auth.ts
+            

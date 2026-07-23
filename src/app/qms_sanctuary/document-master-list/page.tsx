@@ -3,245 +3,219 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from "react";
-import QMSLayout from '@/app/QMSLayout'; 
 import { useAuthContext } from '@/context/AuthContext'; 
 import Link from "next/link";
 import HaloIndicator from "@/components/HaloIndicator";
-import { PlusIcon, FileText, UploadCloud, CheckCircle } from 'lucide-react';
+import { PlusIcon, FileText } from 'lucide-react';
 
-// Hypothetical Secured API utility functions for Documents
-import { 
-    fetchDocuments, 
-    createDocument, 
-    updateDocument, 
-    deleteDocument 
-} from '@/api/documents'; 
+// Import Domain Capabilities and Infrastructure
+import { firestoreDocumentProjector, ProjectedDocument } from '@/infrastructure/projectors/FirestoreDocumentProjector';
+import { echoLedger } from '@/domain/echo-ledger';
+import { draftDocument } from '@/application/capabilities/documentControl/draftDocument';
+import { submitDocument } from '@/application/capabilities/documentControl/submitDocument';
+import { approveDocument } from '@/application/capabilities/documentControl/approveDocument';
+import { publishDocument } from '@/application/capabilities/documentControl/publishDocument';
 
-/* ---------- Types (HLS 7.5 / ISO 9001:7.5 Aligned) ---------- */
-
-type DocumentType = "Policy" | "Procedure/SOP" | "Work Instruction (WI)" | "Form/Record" | "Manual";
-type DocumentStatus = "Draft" | "Pending Approval" | "Active" | "Superseded" | "Obsolete";
-
-interface Document {
-    id: string; 
-    docCode: string; // Unique Identifier (e.g., QMS-SOP-001)
-    title: string;
-    type: DocumentType;
-    version: string; // e.g., "1.0", "Rev B"
-    effectiveDate: string;
-    reviewDate: string; // Next scheduled review date
-    ownerId: string; // Foreign key to Personnel table
-    status: DocumentStatus;
-    filePath: string; // Secure path to the document file (PDF/Word)
-    supersededBy: string | null; // Code of the newer document
+// Register projector on file load so it's attached to the ledger
+if (!(echoLedger as any).hasDocumentProjector) {
+    echoLedger.registerProjector(firestoreDocumentProjector);
+    (echoLedger as any).hasDocumentProjector = true;
 }
 
-
-const DocumentMasterListPage: React.FC = () => {
+export default function DocumentMasterListPage() {
     const { isAuthenticated, user } = useAuthContext();
-    const [documentList, setDocumentList] = useState<Document[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const [documentList, setDocumentList] = useState<ProjectedDocument[]>([]);
+    const [message, setMessage] = useState<string | null>(null);
 
-    // Authorization: Only roles responsible for QMS management or document control can manage records
     const canManageDocs = ['admin', 'Quality Manager', 'Document Controller'].includes(user?.role || '');
 
-    // --- API Data Loading ---
-    const loadDocuments = useCallback(async () => {
-        if (!isAuthenticated) return;
-        setIsLoading(true);
-        try {
-            const data = await fetchDocuments(); 
-            // Assuming the API returns a structure like { documents: [...] }
-            setDocumentList(data.documents);
-            setError(null);
-        } catch (err) {
-            console.error("Error loading document master list:", err);
-            setError("⚠️ Failed to load the Document Master List from the Sanctuary server.");
-        } finally {
-            setIsLoading(false);
-        }
-    }, [isAuthenticated]);
+    const refreshList = useCallback(() => {
+        setDocumentList([...firestoreDocumentProjector.getAllDocuments()]);
+    }, []);
 
     useEffect(() => {
-        loadDocuments();
-    }, [loadDocuments]);
+        // Initial load
+        refreshList();
+    }, [refreshList]);
 
-    // --- API CRUD Handlers ---
+    // --- Capability Handlers ---
     
-    const handleAddDocument = async () => {
+    const handleDraftDocument = async () => {
         if (!canManageDocs) return alert("Authorization denied.");
 
-        try {
-            const now = new Date().toISOString().slice(0, 10);
-            const futureDate = new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().slice(0, 10);
-            
-            const newRecord: Omit<Document, "id"> = {
-                docCode: `NEW-DOC-${Math.floor(Math.random() * 999)}`,
-                title: "Draft Procedure Title",
+        const result = await draftDocument.execute({
+            actorId: user?.id || 'sys',
+            organizationId: 'org_703',
+            timestamp: Date.now(),
+            source: 'web',
+            idempotencyKey: `req_draft_${Date.now()}`,
+            payload: {
+                title: "New Standard Operating Procedure",
                 type: "Procedure/SOP",
-                version: "0.1",
-                effectiveDate: now,
-                reviewDate: futureDate,
-                ownerId: user?.id || 'System',
-                status: "Draft",
-                filePath: "/files/draft_temp.pdf",
-                supersededBy: null,
-            };
-            
-            await createDocument(newRecord);
-            await loadDocuments(); 
-        } catch (error) {
-            console.error("Error adding document:", error);
-            setError("Failed to add new document record.");
+                ownerId: user?.id || 'sys',
+                contentUri: "/files/draft_temp.pdf"
+            }
+        });
+
+        if (result.success) {
+            setMessage(`Document Drafted: ${result.aggregateId}`);
+            refreshList();
+        } else {
+            setMessage(`Error drafting: ${result.error?.message}`);
         }
     };
 
-    const handleUpdateDocument = async (id: string, patch: Partial<Document>) => {
-        if (!canManageDocs) return alert("Authorization denied.");
-
-        // Optimistic update
-        setDocumentList(prev => prev.map(d => (d.id === id ? { ...d, ...patch } : d)));
-
-        try {
-            await updateDocument(id, patch);
-        } catch (error) {
-            console.error("Error updating document:", error);
-            setError("Failed to update record. State restored from server.");
-            loadDocuments(); // Reload on error
-        }
-    };
-
-    const handleDeleteDocument = async (id: string) => {
-        if (!canManageDocs) return alert("Authorization denied.");
-        if (!window.confirm("Permanently remove this document record? Ensure no dependent documents link to it.")) return;
-
-        try {
-            await deleteDocument(id); 
-            await loadDocuments();
-        } catch (error) {
-            setError("Failed to delete document record.");
-        }
-    };
-
-    // --- UI Helpers ---
-
-    const StatusPill = ({ status }: { status: DocumentStatus }) => {
-        let color = 'bg-gray-100 text-gray-800';
-        if (status === 'Active') color = 'bg-green-100 text-green-800';
-        if (status === 'Draft' || status === 'Pending Approval') color = 'bg-amber-100 text-amber-800';
-        if (status === 'Superseded' || status === 'Obsolete') color = 'bg-red-100 text-red-800';
+    const handleSubmitDocument = async (id: string) => {
+        const result = await submitDocument.execute({
+            actorId: user?.id || 'sys',
+            organizationId: 'org_703',
+            timestamp: Date.now(),
+            source: 'web',
+            idempotencyKey: `req_submit_${Date.now()}`,
+            payload: { documentId: id }
+        });
         
-        return <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${color}`}>{status}</span>;
+        if (result.success) {
+            setMessage(`Document Submitted: ${result.aggregateId}`);
+            refreshList();
+        } else {
+             setMessage(`Error: ${result.error?.message}`);
+        }
     };
 
+    const handleApproveDocument = async (id: string) => {
+        const result = await approveDocument.execute({
+            actorId: user?.id || 'sys',
+            organizationId: 'org_703',
+            timestamp: Date.now(),
+            source: 'web',
+            idempotencyKey: `req_approve_${Date.now()}`,
+            payload: { documentId: id }
+        });
+        
+        if (result.success) {
+            setMessage(`Document Approved: ${result.aggregateId}`);
+            refreshList();
+        } else {
+            setMessage(`Error: ${result.error?.message}`);
+        }
+    };
+
+    const handlePublishDocument = async (id: string) => {
+        const now = new Date().toISOString().slice(0, 10);
+        const nextYear = new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().slice(0, 10);
+        
+        const result = await publishDocument.execute({
+            actorId: user?.id || 'sys',
+            organizationId: 'org_703',
+            timestamp: Date.now(),
+            source: 'web',
+            idempotencyKey: `req_publish_${Date.now()}`,
+            payload: { 
+                documentId: id,
+                effectiveDate: now,
+                reviewDate: nextYear
+            }
+        });
+        
+        if (result.success) {
+            setMessage(`Document Published: ${result.aggregateId}`);
+            refreshList();
+        } else {
+            setMessage(`Error: ${result.error?.message}`);
+        }
+    };
 
     // --- UI Rendering ---
 
     if (!isAuthenticated) {
-        return <QMSLayout title="Document Master List">
+        return (
             <div className="p-4 text-red-600">Access Restricted: Please log in to view the Document Master List.</div>
-        </QMSLayout>;
+        );
     }
 
     return (
-        <QMSLayout title="Document Master List (HLS 7.5)">
-            <main className="p-8 space-y-6 max-w-full mx-auto">
-                <header className="flex justify-between items-center">
-                    <h1 className="text-3xl font-bold">📜 Document Master List</h1>
-                    <HaloIndicator day={7} />
-                </header>
+        <main className="p-8 space-y-6 max-w-full mx-auto">
+            <header className="flex justify-between items-center">
+                <h1 className="text-3xl font-bold">📜 Document Master List</h1>
+                <HaloIndicator day={7} />
+            </header>
 
-                <p className="text-gray-700">
-                    The single, authoritative list of all current QMS documentation, procedures, forms, and policies. Tracking revision status and effective dates (HLS 7.5).
-                </p>
+            <p className="text-gray-700">
+                The single, authoritative list of all current QMS documentation. Managed by the AXIONYX Core Engine (HLS 7.5).
+            </p>
 
-                {error && (
-                    <div className="p-3 bg-red-100 text-red-800 border border-red-300 rounded">
-                        <strong>{error}</strong>
-                    </div>
+            {message && (
+                <div className="p-3 bg-blue-50 text-blue-800 border border-blue-200 rounded">
+                    <strong>System Update: </strong>{message}
+                </div>
+            )}
+            
+            <div className="flex flex-wrap gap-3 mb-4">
+                {canManageDocs && (
+                    <button
+                        className="rounded-xl bg-blue-600 text-white px-4 py-2 text-sm font-medium hover:bg-blue-700 shadow-md transition flex items-center gap-2"
+                        onClick={handleDraftDocument}
+                    >
+                        <PlusIcon size={16} /> Draft New Document
+                    </button>
                 )}
                 
-                <div className="flex flex-wrap gap-3 mb-4">
-                    {canManageDocs && (
-                        <button
-                            className="rounded-xl bg-blue-600 text-white px-4 py-2 text-sm font-medium hover:bg-blue-700 shadow-md transition flex items-center gap-2"
-                            onClick={handleAddDocument}
-                        >
-                            <PlusIcon size={16} /> Add New Document
-                        </button>
-                    )}
-                    
-                    <Link href="/qms_sanctuary" className="text-sm underline text-blue-700 hover:text-blue-900 self-center">
-                        ← Back to QMS Sanctuary
-                    </Link>
-                </div>
+                <Link href="/qms_sanctuary" className="text-sm underline text-blue-700 hover:text-blue-900 self-center">
+                    ← Back to QMS Sanctuary
+                </Link>
+            </div>
 
-                {isLoading ? (
-                    <div className="text-center p-10 text-lg">Loading the Scrolls of Documentation...</div>
-                ) : (
-                    <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
-                        <table className="min-w-full text-xs md:text-sm">
-                            <thead className="bg-gray-50 text-left">
-                                <tr>
-                                    <th className="px-3 py-2">Code / Title</th>
-                                    <th className="px-3 py-2">Type</th>
-                                    <th className="px-3 py-2">Version</th>
-                                    <th className="px-3 py-2">Effective Date</th>
-                                    <th className="px-3 py-2 text-amber-600">Next Review</th>
-                                    <th className="px-3 py-2">Status</th>
-                                    {canManageDocs && <th className="px-3 py-2">Actions</th>}
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {documentList.map((d) => (
-                                    <tr key={d.id} className="border-t hover:bg-gray-50 transition">
-                                        <td className="px-3 py-2 font-semibold">
-                                            {d.docCode}
-                                            <input className="w-full border rounded px-1 text-xs disabled:bg-gray-100 mt-1 font-normal" value={d.title} onChange={evt=>handleUpdateDocument(d.id, {title:evt.target.value})} disabled={!canManageDocs} />
-                                        </td>
-                                        <td className="px-3 py-2">
-                                            <select className="border rounded px-1 py-1 text-xs disabled:bg-gray-100" value={d.type} onChange={evt=>handleUpdateDocument(d.id, {type:evt.target.value as DocumentType})} disabled={!canManageDocs}>
-                                                <option>Policy</option>
-                                                <option>Procedure/SOP</option>
-                                                <option>Work Instruction (WI)</option>
-                                                <option>Form/Record</option>
-                                                <option>Manual</option>
-                                            </select>
-                                        </td>
-                                        <td className="px-3 py-2">
-                                            <input className="w-full border rounded px-1 text-xs disabled:bg-gray-100" value={d.version} onChange={evt=>handleUpdateDocument(d.id, {version:evt.target.value})} disabled={!canManageDocs} />
-                                        </td>
-                                        <td className="px-3 py-2">
-                                            <input type="date" className="w-full border rounded px-1 text-xs disabled:bg-gray-100" value={d.effectiveDate} onChange={evt=>handleUpdateDocument(d.id, {effectiveDate:evt.target.value})} disabled={!canManageDocs} />
-                                        </td>
-                                        <td className="px-3 py-2 text-amber-700">
-                                            <input type="date" className="w-full border rounded px-1 text-xs disabled:bg-gray-100" value={d.reviewDate} onChange={evt=>handleUpdateDocument(d.id, {reviewDate:evt.target.value})} disabled={!canManageDocs} />
-                                        </td>
-                                        <td className="px-3 py-2">
-                                            <select className="border rounded px-1 py-1 text-xs disabled:bg-gray-100" value={d.status} onChange={evt=>handleUpdateDocument(d.id, {status:evt.target.value as DocumentStatus})} disabled={!canManageDocs}>
-                                                <option>Draft</option>
-                                                <option>Pending Approval</option>
-                                                <option>Active</option>
-                                                <option>Superseded</option>
-                                                <option>Obsolete</option>
-                                            </select>
-                                        </td>
-                                        {canManageDocs && (
-                                            <td className="px-3 py-2 space-x-2">
-                                                <a href={d.filePath} target="_blank" rel="noopener noreferrer" className="text-green-600 text-xs hover:underline flex items-center gap-1"><FileText size={12} /> View</a>
-                                                <button className="text-red-600 text-xs hover:underline" onClick={() => handleDeleteDocument(d.id)}>Remove</button>
-                                            </td>
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+                <table className="min-w-full text-xs md:text-sm">
+                    <thead className="bg-gray-50 text-left">
+                        <tr>
+                            <th className="px-3 py-2">Code / Title</th>
+                            <th className="px-3 py-2">Type</th>
+                            <th className="px-3 py-2">Version</th>
+                            <th className="px-3 py-2">Effective Date</th>
+                            <th className="px-3 py-2 text-amber-600">Next Review</th>
+                            <th className="px-3 py-2">Status</th>
+                            {canManageDocs && <th className="px-3 py-2">Lifecycle Actions</th>}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {documentList.map((d) => (
+                            <tr key={d.id} className="border-t hover:bg-gray-50 transition">
+                                <td className="px-3 py-2 font-semibold">
+                                    {d.docCode}
+                                    <div className="text-gray-500 font-normal mt-1">{d.title}</div>
+                                </td>
+                                <td className="px-3 py-2">{d.type}</td>
+                                <td className="px-3 py-2">{d.version}</td>
+                                <td className="px-3 py-2">{d.effectiveDate || '-'}</td>
+                                <td className="px-3 py-2 text-amber-700">{d.reviewDate || '-'}</td>
+                                <td className="px-3 py-2">
+                                    <span className="px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                        {d.status}
+                                    </span>
+                                </td>
+                                {canManageDocs && (
+                                    <td className="px-3 py-2 space-x-2">
+                                        {d.status === 'Draft' && (
+                                            <button className="text-blue-600 font-semibold text-xs hover:underline" onClick={() => handleSubmitDocument(d.id)}>Submit</button>
                                         )}
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                )}
-            </main>
-        </QMSLayout>
+                                        {d.status === 'Pending Approval' && (
+                                            <button className="text-amber-600 font-semibold text-xs hover:underline" onClick={() => handleApproveDocument(d.id)}>Approve</button>
+                                        )}
+                                        {d.status === 'Approved' && (
+                                            <button className="text-green-600 font-semibold text-xs hover:underline" onClick={() => handlePublishDocument(d.id)}>Publish</button>
+                                        )}
+                                    </td>
+                                )}
+                            </tr>
+                        ))}
+                        {documentList.length === 0 && (
+                            <tr><td colSpan={7} className="text-center p-4 text-gray-500">No documents found. Start by drafting one.</td></tr>
+                        )}
+                    </tbody>
+                </table>
+            </div>
+        </main>
     );
-};
-
-export default DocumentMasterListPage;
+}

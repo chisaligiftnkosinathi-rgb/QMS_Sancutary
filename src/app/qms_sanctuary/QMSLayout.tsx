@@ -1,121 +1,160 @@
 "use client";
 
-import { useAuth } from "@/context/AuthContext";
-import { useState } from "react";
-import { Dialog } from "@headlessui/react";
-import { ScrollProvider, useScrolls } from "@/context/ScrollContext";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { WitnessProvider } from "@/context/WitnessContext";
+import { ScrollProvider } from "@/context/ScrollContext";
+import NavBar from "@/components/NavBar";
 
-/**
- * Sanctified QMS Layout (Spirit-led)
- * - Uses ScrollContext for all sealed scrolls
- * - Keeps Scroll Archive, Spirit Tags, and pagination
- * - Children pages only render their unique content
- */
+const navGroups = [
+  {
+    title: "1. Governance & Leadership",
+    items: [
+      { name: "Management Review", href: "/qms_sanctuary/management-review" },
+      { name: "Review Agenda", href: "/qms_sanctuary/management-review-agenda" },
+      { name: "Review Log", href: "/qms_sanctuary/management-review-log" },
+      { name: "Quality Manual", href: "/qms_sanctuary/governance/manual" },
+      { name: "Governance Map", href: "/qms_governance" }
+    ],
+  },
+  {
+    title: "2. Documented Information",
+    items: [
+      { name: "Document Control", href: "/qms_sanctuary/document-control" },
+      { name: "Master List", href: "/qms_sanctuary/document-master-list" },
+      { name: "SOP Index", href: "/qms_sanctuary/document-index-SOP" },
+      { name: "Change Control", href: "/qms_sanctuary/document-change-control-log" },
+      { name: "Document Creator", href: "/qms_sanctuary/document-creator" }
+    ],
+  },
+  {
+    title: "3. Operational Control",
+    items: [
+      { name: "Sample Logging", href: "/qms_sanctuary/sample-logging" },
+      { name: "Operation Control", href: "/qms_sanctuary/operation-control" },
+      { name: "Product Release", href: "/qms_sanctuary/product-release-form" },
+      { name: "The Ledger Room", href: "/qms_sanctuary/ledger-room" }
+    ],
+  },
+  {
+    title: "4. Resources & Assets",
+    items: [
+      { name: "Equipment Register", href: "/qms_sanctuary/equipment-register" },
+      { name: "Maintenance Log", href: "/qms_sanctuary/equipment-maintenance-log" },
+      { name: "Calibration Log", href: "/qms_sanctuary/calibration-maintenance-log" },
+      { name: "Stock Control", href: "/qms_sanctuary/stock-control" },
+      { name: "Approved Suppliers", href: "/qms_sanctuary/approved-suppliers-list" }
+    ],
+  },
+  {
+    title: "5. People & Competence",
+    items: [
+      { name: "Personnel Register", href: "/qms_sanctuary/personnel-register" },
+      { name: "Competence Tracker", href: "/qms_sanctuary/competence-training-tracker" },
+      { name: "Training Log", href: "/qms_sanctuary/training-log" },
+      { name: "Competency Mapping", href: "/qms_sanctuary/training-competency" }
+    ],
+  },
+  {
+    title: "6. Quality Assurance",
+    items: [
+      { name: "Nonconformities", href: "/qms_sanctuary/nonconformities" },
+      { name: "CAPA Log", href: "/qms_sanctuary/capa-log" },
+      { name: "Improvement Tracker", href: "/qms_sanctuary/continual-improvement-tracker" },
+      { name: "Customer Feedback", href: "/qms_sanctuary/customer-feedback" }
+    ],
+  },
+  {
+    title: "7. Risk & Planning",
+    items: [
+      { name: "Risk Register", href: "/qms_sanctuary/risk-register" },
+      { name: "Risks & Opportunities", href: "/qms_sanctuary/risks-opportunities" },
+      { name: "Quality Objectives", href: "/qms_sanctuary/quality-objectives" }
+    ],
+  },
+  {
+    title: "8. Audits & Compliance",
+    items: [
+      { name: "Audit Planner", href: "/qms_sanctuary/internal-audit-planner" },
+      { name: "Audit Tracker", href: "/qms_sanctuary/audit-tracker" },
+      { name: "ISO 9001 Checklist", href: "/qms_sanctuary/iso-9001" },
+      { name: "ISO 17025 Checklist", href: "/qms_sanctuary/iso-17025" }
+    ],
+  },
+  {
+    title: "9. Performance Insight",
+    items: [
+      { name: "Quality Dashboard", href: "/qms_sanctuary/quality-dashboard" },
+      { name: "Rest Scrolls", href: "/qms_sanctuary/rest-scrolls" }
+    ],
+  },
+];
 
-function QMSLayoutContent({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth();
-  const { scrolls, addScroll, clearScrolls } = useScrolls();
-  const [isOpen, setIsOpen] = useState(false);
-
-  function handleConfirmSeal() {
-    addScroll("New sealed entry — prayed and confirmed");
-    setIsOpen(false);
-    if (typeof window !== "undefined") alert("📜 Entry sealed unto the altar!");
-  }
-
-  if (!user) {
-    return (
-      <div className="text-center mt-20 text-gray-700">
-        <p>🚪 You must login to enter the Sanctuary.</p>
-        <a href="/login" className="text-purple-700 underline mt-4 inline-block">
-          🔑 Return to Login
-        </a>
-      </div>
-    );
-  }
+export default function SanctuaryLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
 
   return (
-    <div className="max-w-6xl mx-auto p-6 space-y-8">
-      {/* Spirit-led Navigation / Tags */}
-      <div className="mb-6 flex gap-3 flex-wrap">
-        <span title="Order in the house of God." className="inline-block px-4 py-2 bg-blue-800 text-white rounded-xl hover:bg-gold hover:text-blue-900 transition">
-          Governance
-        </span>
-        <span title="Teach them to observe all things." className="inline-block px-4 py-2 bg-blue-800 text-white rounded-xl hover:bg-gold hover:text-blue-900 transition">
-          Training
-        </span>
-        <span title="Be diligent to present yourself approved." className="inline-block px-4 py-2 bg-blue-800 text-white rounded-xl hover:bg-gold hover:text-blue-900 transition">
-          Competency
-        </span>
-      </div>
+    <WitnessProvider>
+      <ScrollProvider>
+        <div className="flex h-screen bg-white font-sans">
+          {/* 🏛 THE SIDEBAR: THE ORDERED COURT */}
+          <aside className="w-72 bg-blue-900 text-white flex flex-col shadow-2xl z-30 overflow-hidden border-r border-blue-800">
+            <div className="p-6 border-b border-blue-800 flex items-center gap-3 bg-blue-950">
+              <span className="text-2xl drop-shadow-md">🏛</span>
+              <div>
+                <h1 className="text-lg font-bold text-gold leading-tight tracking-tight">QMS Sanctuary</h1>
+                <p className="text-[10px] text-blue-300 tracking-[0.2em] uppercase font-semibold">Ordered Integrity</p>
+              </div>
+            </div>
 
-      {/* Scroll Archive */}
-      <section className="p-6 bg-white rounded-2xl shadow-lg border-2 border-gold text-blue-900 mb-8">
-        <h2 className="text-2xl font-semibold mb-4">Scroll Archive</h2>
-        <p className="text-sm italic text-gray-600 mb-4" title="Write the vision, make it plain on tablets. — Habakkuk 2:2">
-          Here lies the record of all sealed entries.
-        </p>
+            <nav className="flex-1 overflow-y-auto p-4 space-y-8 scrollbar-hide">
+              {navGroups.map((group) => (
+                <div key={group.title} className="group/chamber">
+                  <h3 className="text-[10px] font-bold text-blue-400 uppercase tracking-[0.15em] mb-3 px-3 border-l border-blue-700/50">
+                    {group.title}
+                  </h3>
+                  <ul className="space-y-1">
+                    {group.items.map((item) => {
+                      const isActive = pathname === item.href;
+                      return (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            className={`flex items-center px-3 py-2 text-sm rounded-md transition-all duration-200 ${
+                              isActive
+                                ? "bg-gold text-blue-900 font-bold shadow-md transform translate-x-1"
+                                : "text-blue-100 hover:bg-blue-800/50 hover:text-white hover:translate-x-1"
+                            }`}
+                          >
+                            {item.name}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </nav>
 
-        <ul className="list-disc ml-5 space-y-2">
-          {scrolls.length === 0 ? (
-            <li className="text-gray-500">No sealed entries yet.</li>
-          ) : (
-            scrolls.map(s => (
-              <li key={s.id}>
-                <span className="font-medium">{new Date(s.timestamp).toLocaleString()}</span> — {s.note}
-              </li>
-            ))
-          )}
-        </ul>
+            <div className="p-4 bg-blue-950 text-center border-t border-blue-900">
+              <p className="text-[10px] text-blue-400/80 italic font-serif">“Soli Deo Gloria”</p>
+            </div>
+          </aside>
 
-        <div className="flex gap-3 mt-6">
-          <button onClick={() => setIsOpen(true)} className="px-4 py-2 bg-gold text-white rounded-xl">
-            Seal New Entry
-          </button>
-          <button
-            onClick={clearScrolls}
-            className="px-4 py-2 bg-gray-200 rounded-xl"
-          >
-            Clear Seals
-          </button>
-        </div>
-      </section>
-
-      {/* Pagination / Heavenly Scrolls */}
-      <div className="flex justify-center gap-3 mt-6">
-        {["Scroll I", "Scroll II", "Scroll III"].map((p, i) => (
-          <button key={i} className="px-4 py-2 rounded-xl bg-blue-900 text-white hover:bg-gold hover:text-blue-900 transition">
-            {p}
-          </button>
-        ))}
-      </div>
-
-      {/* Children page content */}
-      <main>{children}</main>
-
-      {/* Footer */}
-      <footer className="text-center text-gray-500 mt-10 text-sm space-y-2">
-        <p>🕊️ Guided by ISO 17025 & ISO 9001 principles.</p>
-        <p>💡 Safety, accuracy, and integrity are the pillars of the Sanctuary.</p>
-        <p className="text-purple-700 font-semibold">✝️ Soli Deo Gloria — To God Alone Be The Glory</p>
-      </footer>
-
-      {/* Seal Confirmation Modal */}
-      <Dialog open={isOpen} onClose={() => setIsOpen(false)} className="fixed inset-0 flex items-center justify-center">
-        <Dialog.Panel className="bg-white p-6 rounded-2xl shadow-xl text-center w-96">
-          <Dialog.Title className="text-xl font-bold text-blue-900">Do you confirm this sealing?</Dialog.Title>
-          <p className="text-sm text-gray-600 mt-2 italic">“Let this be established in heaven and on earth.”</p>
-          <div className="flex justify-center gap-4 mt-6">
-            <button onClick={() => setIsOpen(false)} className="px-4 py-2 bg-gray-200 rounded-xl">Return</button>
-            <button onClick={handleConfirmSeal} className="px-4 py-2 bg-gold text-white rounded-xl">Seal Entry</button>
+          {/* 🚀 THE CONTENT AREA */}
+          <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+            {/* Top Identity Bar */}
+            <NavBar /> 
+            
+            {/* The Altar of Work */}
+            <main className="flex-1 overflow-y-auto p-8 bg-gray-50/50 scroll-smooth">
+              <div className="max-w-6xl mx-auto">
+                {children}
+              </div>
+            </main>
           </div>
-        </Dialog.Panel>
-      </Dialog>
-    </div>
+        </div>
+      </ScrollProvider>
+    </WitnessProvider>
   );
-}
-
-// Spirit-led: wrap layout in ScrollProvider
-export default function QMSLayoutWrapper({ children }: { children: React.ReactNode }) {
-  return <ScrollProvider><QMSLayoutContent>{children}</QMSLayoutContent></ScrollProvider>;
 }
